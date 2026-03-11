@@ -1,0 +1,33 @@
+
+# Initial Configuration #
+
+hostname R5
+
+lin con 0
+logging syn
+exit
+
+=========================================================
+
+# IP Address assign #
+
+interface eth 0/0
+des # To_R11 #
+ip add 10.0.3.2 255.255.255.252
+no shutdown
+exit
+
+interface lo1
+des # local_network #
+ip add 192.168.5.100 255.255.255.0
+no shutdown
+exit
+
+=========================================================
+
+# BGP Configuration #
+
+router bgp 64517
+neighbor 10.0.3.1 remote-as 64512
+network 192.168.5.0 mask 255.255.255.0
+exit

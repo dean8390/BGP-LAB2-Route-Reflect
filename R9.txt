@@ -1,0 +1,56 @@
+
+# Initial Configuration #
+
+hostname R9
+
+lin con 0
+logging syn
+exit
+
+=========================================================
+
+# IP Address assign #
+
+interface eth 0/0
+des # To_CS #
+ip add 172.16.0.2 255.255.255.224
+no shutdown
+exit
+
+interface eth 0/1
+des # To_R3 #
+ip add 10.0.1.1 255.255.255.252
+no shutdown
+exit
+
+interface lo1
+des # neighbor_session #
+ip add 4.4.4.4 255.255.255.255
+no shutdown
+exit
+
+=========================================================
+
+# OSPF Configuration #
+
+interface eth 0/0
+ip ospf 10 area 0
+exit
+
+interface lo1
+ip ospf 10 area 0
+exit
+
+=========================================================
+
+# BGP Configuration #
+
+router bgp 64512
+neighbor 3.3.3.3 remote-as 64512
+neighbor 3.3.3.3 update-source lo1
+neighbor 3.3.3.3 next-hop-self
+exit
+
+router bgp 64512
+neighbor 10.0.1.2 remote-as 64515
+exit
